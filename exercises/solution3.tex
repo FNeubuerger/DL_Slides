@@ -81,7 +81,11 @@ Y[1,1] &= X[1,1] \cdot 1 + X[1,2] \cdot 0 + X[2,1] \cdot 0 + X[2,2] \cdot (-1) \
 
 \textbf{Same Convolution (mit Padding):}
 
-Padding = $\lfloor \frac{2}{2} \rfloor = 1$, erweiterte Matrix:
+\textbf{Hinweis:} Bei einem $2 \times 2$ Kernel existiert kein eindeutiger Mittelpunkt. Echte ``Same Convolution'' (Output-Gr\"o\ss e = Input-Gr\"o\ss e) ergibt f\"ur ungerade Kernels mit $p = \lfloor k/2 \rfloor$ ganzzahliges Padding, funktioniert aber bei geraden Kernels nicht sauber:
+$$n_{out} = \frac{n + 2p - k}{s} + 1 = \frac{3 + 2p - 2}{1} + 1 = 2 + 2p$$
+F\"ur $n_{out} = 3$ br\"auchte man $p = 0.5$ (kein ganzzahliges Padding m\"oglich).
+
+Mit Padding $p=1$ ergibt sich eine $4 \times 4$ Ausgabe auf der $5 \times 5$ gepadeten Matrix:
 \begin{align}
 X_{padded} = \begin{pmatrix} 
 0 & 0 & 0 & 0 & 0 \\
@@ -92,17 +96,20 @@ X_{padded} = \begin{pmatrix}
 \end{pmatrix}
 \end{align}
 
-Output-Größe: $3 \times 3$ (gleich wie Input)
+Output-Gr\"o\ss e: $(5-2+1) \times (5-2+1) = 4 \times 4$ (\textbf{nicht} gleich Input!)
 
 \begin{align}
-Y_{same} = \begin{pmatrix} 
-1 & 2 & 3 \\
-4 & -4 & -4 \\
-7 & -4 & -4
+Y_{p=1} = \begin{pmatrix} 
+-1 & -2 & -3 & 0 \\
+-4 & -4 & -4 & 3 \\
+-7 & -4 & -4 & 6 \\
+0 & 7 & 8 & 9
 \end{pmatrix}
 \end{align}
 
-\subsection{Aufgabe 1.2: Multi-Channel Convolution}
+\textit{Fazit: F\"ur ``Same Convolution'' sollten ungerade Kernel-Gr\"o\ss en ($3 \times 3$, $5 \times 5$, \dots) verwendet werden.}
+
+\subsection{Aufgabe 1.3: Multi-Channel Convolution (RGB-Bild)}
 
 \textbf{Gegeben:} 3-Kanal Input $(3 \times 3 \times 3)$, 2 Filter $(2 \times 2 \times 3)$
 
@@ -175,42 +182,63 @@ result = convolution_3d(input_vol, filters, biases, padding=1)
 print(f"Output shape: {result.shape}")
 \end{lstlisting}
 
-\subsection{Aufgabe 1.3: Pooling-Operationen}
+\subsection{Aufgabe 3.1: Pooling-Operationen}
 
-\textbf{Max Pooling ($2 \times 2$):}
+\textbf{Gegeben (aus Aufgabe 3.1):}
 
 \begin{align}
 \text{Input: } X = \begin{pmatrix} 
 1 & 3 & 2 & 4 \\
-5 & 6 & 1 & 2 \\
-3 & 2 & 4 & 7 \\
-1 & 8 & 3 & 9
+2 & 8 & 1 & 3 \\
+5 & 1 & 9 & 2 \\
+3 & 4 & 6 & 7
 \end{pmatrix}
 \end{align}
 
+$2 \times 2$ Pooling-Fenster mit Stride=2:
+
+\textbf{(a) Max Pooling:}
 \begin{align}
-Y_{max}[0,0] &= \max(1, 3, 5, 6) = 6 \\
-Y_{max}[0,1] &= \max(2, 4, 1, 2) = 4 \\
-Y_{max}[1,0] &= \max(3, 2, 1, 8) = 8 \\
-Y_{max}[1,1] &= \max(4, 7, 3, 9) = 9
+Y_{max}[0,0] &= \max(1, 3, 2, 8) = 8 \\
+Y_{max}[0,1] &= \max(2, 4, 1, 3) = 4 \\
+Y_{max}[1,0] &= \max(5, 1, 3, 4) = 5 \\
+Y_{max}[1,1] &= \max(9, 2, 6, 7) = 9
 \end{align}
 
-\boxed{Y_{max} = \begin{pmatrix} 6 & 4 \\ 8 & 9 \end{pmatrix}}
+\boxed{Y_{max} = \begin{pmatrix} 8 & 4 \\ 5 & 9 \end{pmatrix}}
 
-\textbf{Average Pooling:}
-
+\textbf{(b) Average Pooling:}
 \begin{align}
-Y_{avg}[0,0] &= \frac{1 + 3 + 5 + 6}{4} = 3.75 \\
-Y_{avg}[0,1] &= \frac{2 + 4 + 1 + 2}{4} = 2.25 \\
-Y_{avg}[1,0] &= \frac{3 + 2 + 1 + 8}{4} = 3.5 \\
-Y_{avg}[1,1] &= \frac{4 + 7 + 3 + 9}{4} = 5.75
+Y_{avg}[0,0] &= \frac{1 + 3 + 2 + 8}{4} = 3.5 \\
+Y_{avg}[0,1] &= \frac{2 + 4 + 1 + 3}{4} = 2.5 \\
+Y_{avg}[1,0] &= \frac{5 + 1 + 3 + 4}{4} = 3.25 \\
+Y_{avg}[1,1] &= \frac{9 + 2 + 6 + 7}{4} = 6.0
 \end{align}
 
-\boxed{Y_{avg} = \begin{pmatrix} 3.75 & 2.25 \\ 3.5 & 5.75 \end{pmatrix}}
+\boxed{Y_{avg} = \begin{pmatrix} 3.5 & 2.5 \\ 3.25 & 6.0 \end{pmatrix}}
+
+\textbf{(c) Min Pooling:}
+\begin{align}
+Y_{min}[0,0] &= \min(1, 3, 2, 8) = 1 \\
+Y_{min}[0,1] &= \min(2, 4, 1, 3) = 1 \\
+Y_{min}[1,0] &= \min(5, 1, 3, 4) = 1 \\
+Y_{min}[1,1] &= \min(9, 2, 6, 7) = 2
+\end{align}
+
+\boxed{Y_{min} = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}}
+
+\textbf{(d) Eigenschaften:}
+\begin{itemize}
+\item \textbf{Max Pooling:} Erh\"alt die st\"arksten Aktivierungen; am h\"aufigsten in der Praxis verwendet.
+\item \textbf{Average Pooling:} Gl\"attet die Feature Map; wird h\"aufig als letztes Pooling (Global Average Pooling) verwendet.
+\item \textbf{Min Pooling:} Selten verwendet; erh\"alt die schw\"achsten Aktivierungen.
+\end{itemize}
 
 \section{CNN-Implementierung - Musterlösung}
 
-\subsection{Aufgabe 2.1: CNN von Grund auf}
+\textbf{Hinweis:} Die folgende Implementierung umfasst auch Backpropagation für Convolution- und Pooling-Schichten, was über die Aufgabenstellung (Aufgabe 4.1: nur Forward-Convolution) hinausgeht. Dies dient als Referenz für weiterführendes Verständnis.
+
+\subsection{Aufgabe 4.1: Convolution von Grund auf}
 
 \begin{lstlisting}
 import numpy as np

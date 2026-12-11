@@ -429,9 +429,10 @@
           w_1 \cdot 0 + w_2 \cdot 0 + b &\leq 0 \quad \text{(für (0,0))} \\
           w_1 \cdot 1 + w_2 \cdot 1 + b &\leq 0 \quad \text{(für (1,1))}
         \end{align}
-        \item Aus (1) und (3): $w_2 > -b \geq 0 \Rightarrow w_2 > 0$
-        \item Aus (2) und (3): $w_1 > -b \geq 0 \Rightarrow w_1 > 0$
-        \item Aber (4): $w_1 + w_2 + b \leq 0$ \textbf{Widerspruch!}
+        \item Aus (1): $w_2 > -b$ und aus (3): $-b \geq 0$, also $w_2 > 0$
+        \item Aus (2): $w_1 > -b$ und aus (3): $-b \geq 0$, also $w_1 > 0$
+        \item Addition von (1) und (2): $w_1 + w_2 > -2b$, also $w_1 + w_2 + b > -b \geq 0$
+        \item Aber (4): $w_1 + w_2 + b \leq 0$ -- \textbf{Widerspruch} zu $w_1 + w_2 + b > 0$!
       \end{itemize}
     \end{column}
     \begin{column}{0.4\textwidth}
@@ -492,7 +493,11 @@
               \begin{equation}
                 L(\mathbf{W}, \mathbf{b}) = \frac{1}{n} \sum_{i=1}^{n} ||\hat{\mathbf{y}}_i - \mathbf{y}_i||_2^2
               \end{equation}
-              \item Problem der Heaviside-Funktion: $H(x) = \begin{cases}1 & x \geq 0\\0 & x < 0\end{cases}$ nicht differenzierbar
+              \item Problem der Heaviside-Funktion: $H(x) = \begin{cases}1 & x \geq 0\\0 & x < 0\end{cases}$
+              \begin{itemize}
+                \item $H'(x) = 0$ f\"ur alle $x \neq 0$ $\Rightarrow$ Gradient immer 0, kein Lernen m\"oglich
+                \item Zus\"atzlich unstetig bei $x = 0$ (nicht einmal stetig, geschweige denn differenzierbar)
+              \end{itemize}
               \item Lösung: Glatte Aktivierungsfunktionen (Sigmoid, Tanh, ReLU)
             \end{itemize}
           \end{column}

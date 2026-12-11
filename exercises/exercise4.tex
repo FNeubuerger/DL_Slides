@@ -103,8 +103,9 @@ Betrachten Sie ein RNN mit nur einer Hidden Unit für 3 Zeitschritte.
     \item Berechnen Sie den Forward Pass für $x_1 = 1$, $x_2 = 0$, $x_3 = 1$
     \item Berechnen Sie $\frac{\partial L_3}{\partial W_{hy}}$
     \item Berechnen Sie $\frac{\partial L_3}{\partial h_3}$
-    \item Zeigen Sie die Kettenregel für $\frac{\partial L_3}{\partial W_{hh}}$:
-    $$\frac{\partial L_3}{\partial W_{hh}} = \frac{\partial L_3}{\partial h_3} \frac{\partial h_3}{\partial h_2} \frac{\partial h_2}{\partial W_{hh}} + \frac{\partial L_3}{\partial h_3} \frac{\partial h_3}{\partial h_2} \frac{\partial h_2}{\partial h_1} \frac{\partial h_1}{\partial W_{hh}}$$
+    \item Zeigen Sie die Kettenregel für $\frac{\partial L_3}{\partial W_{hh}}$ (drei Terme, da $W_{hh}$ in jedem Zeitschritt vorkommt):
+    $$\frac{\partial L_3}{\partial W_{hh}} = \frac{\partial L_3}{\partial h_3} \frac{\partial^+ h_3}{\partial W_{hh}} + \frac{\partial L_3}{\partial h_3} \frac{\partial h_3}{\partial h_2} \frac{\partial^+ h_2}{\partial W_{hh}} + \frac{\partial L_3}{\partial h_3} \frac{\partial h_3}{\partial h_2} \frac{\partial h_2}{\partial h_1} \frac{\partial^+ h_1}{\partial W_{hh}}$$
+    wobei $\frac{\partial^+ h_t}{\partial W_{hh}}$ die direkte (nicht-rekursive) Ableitung bezeichnet.
     \item Erklären Sie das Vanishing Gradient Problem anhand dieser Berechnung
 \end{enumerate}
 

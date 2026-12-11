@@ -117,57 +117,59 @@ Definiere $\boldsymbol{\delta}^{(2)} = \frac{\partial L}{\partial \mathbf{z}^{(2
 
 Layer 1:
 \begin{align}
-\mathbf{z}^{(1)} &= \mathbf{W}^{(1)} \mathbf{x} + \mathbf{b}^{(1)} \\
-&= \begin{pmatrix} 0.2 & 0.1 \\ -0.3 & 0.4 \\ 0.6 & -0.2 \end{pmatrix} \begin{pmatrix} 0.5 \\ 0.8 \end{pmatrix} + \begin{pmatrix} 0.1 \\ -0.2 \\ 0.3 \end{pmatrix} \\
-&= \begin{pmatrix} 0.18 \\ 0.12 \\ 0.14 \end{pmatrix}
+\mathbf{W}^{(1)} \mathbf{x} &= \begin{pmatrix} 0.2 & 0.1 \\ -0.3 & 0.4 \\ 0.6 & -0.2 \end{pmatrix} \begin{pmatrix} 0.5 \\ 0.8 \end{pmatrix} = \begin{pmatrix} 0.2 \cdot 0.5 + 0.1 \cdot 0.8 \\ -0.3 \cdot 0.5 + 0.4 \cdot 0.8 \\ 0.6 \cdot 0.5 + (-0.2) \cdot 0.8 \end{pmatrix} = \begin{pmatrix} 0.18 \\ 0.17 \\ 0.14 \end{pmatrix}
 \end{align}
 
 \begin{align}
-\mathbf{a}^{(1)} &= \sigma(\mathbf{z}^{(1)}) = \begin{pmatrix} 0.545 \\ 0.530 \\ 0.535 \end{pmatrix}
+\mathbf{z}^{(1)} &= \mathbf{W}^{(1)} \mathbf{x} + \mathbf{b}^{(1)} = \begin{pmatrix} 0.18 \\ 0.17 \\ 0.14 \end{pmatrix} + \begin{pmatrix} 0.1 \\ -0.2 \\ 0.3 \end{pmatrix} = \begin{pmatrix} 0.28 \\ -0.03 \\ 0.44 \end{pmatrix}
+\end{align}
+
+\begin{align}
+\mathbf{a}^{(1)} &= \sigma(\mathbf{z}^{(1)}) = \begin{pmatrix} \sigma(0.28) \\ \sigma(-0.03) \\ \sigma(0.44) \end{pmatrix} \approx \begin{pmatrix} 0.570 \\ 0.493 \\ 0.608 \end{pmatrix}
 \end{align}
 
 Layer 2:
 \begin{align}
 \mathbf{z}^{(2)} &= \mathbf{W}^{(2)} \mathbf{a}^{(1)} + \mathbf{b}^{(2)} \\
-&= \begin{pmatrix} 0.4 & -0.1 & 0.3 \\ 0.2 & 0.5 & -0.4 \end{pmatrix} \begin{pmatrix} 0.545 \\ 0.530 \\ 0.535 \end{pmatrix} + \begin{pmatrix} 0.1 \\ -0.1 \end{pmatrix} \\
-&= \begin{pmatrix} 0.419 \\ 0.195 \end{pmatrix}
+&= \begin{pmatrix} 0.4 & -0.1 & 0.3 \\ 0.2 & 0.5 & -0.4 \end{pmatrix} \begin{pmatrix} 0.570 \\ 0.493 \\ 0.608 \end{pmatrix} + \begin{pmatrix} 0.1 \\ -0.1 \end{pmatrix} \\
+&= \begin{pmatrix} 0.228 - 0.049 + 0.182 + 0.1 \\ 0.114 + 0.247 - 0.243 - 0.1 \end{pmatrix} = \begin{pmatrix} 0.461 \\ 0.017 \end{pmatrix}
 \end{align}
 
 \begin{align}
-\mathbf{a}^{(2)} &= \sigma(\mathbf{z}^{(2)}) = \begin{pmatrix} 0.603 \\ 0.549 \end{pmatrix}
+\mathbf{a}^{(2)} &= \sigma(\mathbf{z}^{(2)}) \approx \begin{pmatrix} 0.613 \\ 0.504 \end{pmatrix}
 \end{align}
 
 Output Layer:
 \begin{align}
 z^{(3)} &= \mathbf{w}^{(3)T} \mathbf{a}^{(2)} + b^{(3)} \\
-&= 0.6 \cdot 0.603 + (-0.3) \cdot 0.549 + 0.2 \\
-&= 0.397 \\
-\hat{y} &= \sigma(0.397) = 0.598
+&= 0.6 \cdot 0.613 + (-0.3) \cdot 0.504 + 0.2 \\
+&= 0.368 - 0.151 + 0.2 = 0.417 \\
+\hat{y} &= \sigma(0.417) \approx 0.603
 \end{align}
 
 \textbf{Loss:}
 \begin{align}
-L &= -[1 \cdot \log(0.598) + 0 \cdot \log(0.402)] = -\log(0.598) = 0.515
+L &= -[1 \cdot \log(0.603) + 0 \cdot \log(0.397)] = -\log(0.603) \approx 0.506
 \end{align}
 
 \textbf{Backward Pass:}
 
 Output Layer:
 \begin{align}
-\frac{\partial L}{\partial z^{(3)}} &= 0.598 - 1 = -0.402 \\
-\frac{\partial L}{\partial \mathbf{w}^{(3)}} &= -0.402 \begin{pmatrix} 0.603 \\ 0.549 \end{pmatrix} = \begin{pmatrix} -0.242 \\ -0.221 \end{pmatrix} \\
-\frac{\partial L}{\partial b^{(3)}} &= -0.402
+\frac{\partial L}{\partial z^{(3)}} &= 0.603 - 1 = -0.397 \\
+\frac{\partial L}{\partial \mathbf{w}^{(3)}} &= -0.397 \begin{pmatrix} 0.613 \\ 0.504 \end{pmatrix} = \begin{pmatrix} -0.243 \\ -0.200 \end{pmatrix} \\
+\frac{\partial L}{\partial b^{(3)}} &= -0.397
 \end{align}
 
 Hidden Layer 2:
 \begin{align}
-\frac{\partial L}{\partial \mathbf{a}^{(2)}} &= -0.402 \begin{pmatrix} 0.6 \\ -0.3 \end{pmatrix} = \begin{pmatrix} -0.241 \\ 0.121 \end{pmatrix} \\
-\boldsymbol{\delta}^{(2)} &= \begin{pmatrix} -0.241 \\ 0.121 \end{pmatrix} \odot \begin{pmatrix} 0.603 \cdot 0.397 \\ 0.549 \cdot 0.451 \end{pmatrix} = \begin{pmatrix} -0.058 \\ 0.030 \end{pmatrix}
+\frac{\partial L}{\partial \mathbf{a}^{(2)}} &= -0.397 \begin{pmatrix} 0.6 \\ -0.3 \end{pmatrix} = \begin{pmatrix} -0.238 \\ 0.119 \end{pmatrix} \\
+\boldsymbol{\delta}^{(2)} &= \begin{pmatrix} -0.238 \\ 0.119 \end{pmatrix} \odot \begin{pmatrix} 0.613 \cdot 0.387 \\ 0.504 \cdot 0.496 \end{pmatrix} = \begin{pmatrix} -0.056 \\ 0.030 \end{pmatrix}
 \end{align}
 
 Hidden Layer 1:
 \begin{align}
-\frac{\partial L}{\partial \mathbf{a}^{(1)}} &= \begin{pmatrix} 0.4 & 0.2 \\ -0.1 & 0.5 \\ 0.3 & -0.4 \end{pmatrix} \begin{pmatrix} -0.058 \\ 0.030 \end{pmatrix} = \begin{pmatrix} -0.017 \\ 0.021 \\ -0.029 \end{pmatrix}
+\frac{\partial L}{\partial \mathbf{a}^{(1)}} &= \begin{pmatrix} 0.4 & 0.2 \\ -0.1 & 0.5 \\ 0.3 & -0.4 \end{pmatrix} \begin{pmatrix} -0.056 \\ 0.030 \end{pmatrix} = \begin{pmatrix} -0.016 \\ 0.021 \\ -0.029 \end{pmatrix}
 \end{align}
 
 \section{MLP-Implementierung - Musterlösung}

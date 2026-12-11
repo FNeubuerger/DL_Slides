@@ -133,24 +133,37 @@ In der Praxis setzt man $\text{ReLU}'(0) = 0$ oder $\text{ReLU}'(0) = 1$.
 
 \section{Grundlagen Neuronaler Netze - Lösungen}
 
-\subsection{Aufgabe 2.1: Einfaches Neuron}
+\subsection{Aufgabe 2.1: Perceptron}
 
-\textbf{Gegeben:} $\mathbf{x} = (2, 3)^T$, $\mathbf{w} = (0.5, -0.2)^T$, $b = 0.1$
+\textbf{Gegeben:} $\mathbf{w} = (2, -1, 1)^T$, $b = -1$, Heaviside-Aktivierung $H(z) = \begin{cases} 1 & z \geq 0 \\ 0 & \text{sonst} \end{cases}$
 
-\textbf{(a) Netzausgabe ohne Aktivierungsfunktion:}
+\textbf{Berechnung:} $z = \mathbf{w}^T \mathbf{x} + b = 2x_1 - x_2 + x_3 - 1$
+
+\textbf{(a) Ausgaben:}
+
+$\mathbf{x}_1 = (1, 0, 1)^T$:
 \begin{equation}
-z = \mathbf{w}^T \mathbf{x} + b = 0.5 \cdot 2 + (-0.2) \cdot 3 + 0.1 = 1 - 0.6 + 0.1 = 0.5
+z = 2 \cdot 1 + (-1) \cdot 0 + 1 \cdot 1 + (-1) = 2 + 0 + 1 - 1 = 2 \quad \Rightarrow \quad H(2) = 1
 \end{equation}
 
-\textbf{(b) Mit Sigmoid-Aktivierung:}
+$\mathbf{x}_2 = (0, 1, 1)^T$:
 \begin{equation}
-y = \sigma(z) = \sigma(0.5) = \frac{1}{1 + e^{-0.5}} \approx \frac{1}{1 + 0.607} \approx 0.622
+z = 2 \cdot 0 + (-1) \cdot 1 + 1 \cdot 1 + (-1) = 0 - 1 + 1 - 1 = -1 \quad \Rightarrow \quad H(-1) = 0
 \end{equation}
 
-\textbf{(c) Mit ReLU-Aktivierung:}
+$\mathbf{x}_3 = (1, 1, 0)^T$:
 \begin{equation}
-y = \text{ReLU}(z) = \text{ReLU}(0.5) = \max(0, 0.5) = 0.5
+z = 2 \cdot 1 + (-1) \cdot 1 + 1 \cdot 0 + (-1) = 2 - 1 + 0 - 1 = 0 \quad \Rightarrow \quad H(0) = 1
 \end{equation}
+
+\textbf{(c) Entscheidungsgrenze in 2D (mit $x_3 = 1$):}
+
+Setze $z = 0$:
+\begin{equation}
+2x_1 - x_2 + 1 - 1 = 0 \quad \Rightarrow \quad x_2 = 2x_1
+\end{equation}
+
+Die Entscheidungsgrenze ist eine Gerade mit Steigung 2 durch den Ursprung.
 
 \subsection{Aufgabe 2.2: XOR-Problem}
 
@@ -172,14 +185,34 @@ $x_1$ & $x_2$ & XOR \\
 \end{tabular}
 \end{center}
 
-\textbf{Lösung mit mehrschichtigem Netz:}
+\textbf{Lösung mit mehrschichtigem Netz (Heaviside-Aktivierung):}
 
-Hidden Layer implementiert:
-- Neuron 1: NAND-Gate: $z_1 = -x_1 - x_2 + 1.5$
-- Neuron 2: OR-Gate: $z_2 = x_1 + x_2 - 0.5$
+Hidden Layer (2 Neuronen genügen):
+\begin{itemize}
+\item Neuron 1 (NAND-Gate): $z_1 = -x_1 - x_2 + 1.5 \quad \Rightarrow \quad a_1 = H(z_1)$
+\item Neuron 2 (OR-Gate): $z_2 = x_1 + x_2 - 0.5 \quad \Rightarrow \quad a_2 = H(z_2)$
+\end{itemize}
 
-Output Layer:
-- AND der beiden Hidden-Neuronen: $y = \sigma(z_1 + z_2 - 1.5)$
+Output Layer (AND-Gate der aktivierten Hidden-Ausgaben):
+\begin{equation}
+y = H(a_1 + a_2 - 1.5)
+\end{equation}
+
+\textbf{Verifikation für alle XOR-Eingaben:}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x_1$ & $x_2$ & $z_1$ & $a_1$ & $z_2$ & $a_2$ & $a_1+a_2-1.5$ & $y$ \\
+\hline
+0 & 0 & 1.5 & 1 & $-0.5$ & 0 & $-0.5$ & 0 \\
+0 & 1 & 0.5 & 1 & 0.5 & 1 & 0.5 & 1 \\
+1 & 0 & 0.5 & 1 & 0.5 & 1 & 0.5 & 1 \\
+1 & 1 & $-0.5$ & 0 & 1.5 & 1 & $-0.5$ & 0 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Wichtig:} Die Heaviside-Funktion $H$ muss sowohl in der Hidden-Schicht als auch in der Output-Schicht angewendet werden. Man kann nicht direkt $z_1$ und $z_2$ (die Werte vor Aktivierung) in das Output-Neuron einspeisen.
 
 \section{Programmieraufgaben - Lösungen}
 

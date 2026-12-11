@@ -86,6 +86,9 @@ venv.bak/
 !README.md
 !.gitignore
 
+# Klausur (nicht pushen)
+Klausur2526/
+
 #powershell scripts
 *.ps
 *.ps1
